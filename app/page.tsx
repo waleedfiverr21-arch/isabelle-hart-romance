@@ -1,0 +1,24 @@
+import Link from 'next/link';
+import { BookCollection, BookCover, BookFinderCallout } from '@/components/books';
+import { FinderButton } from '@/components/reader-context';
+import { NewsletterForm } from '@/components/forms';
+import { Flower, Heart, Envelope } from '@/components/icons';
+import { books } from '@/lib/catalog';
+
+export default function Home() {
+  return <>
+    <section className="romance-hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow">CONTEMPORARY ROMANCE · ALL THE FEELS</p><h1>Little escapes.<br/>Big feelings.<br/><em>Happy endings.</em></h1><p className="hero-description">For the people who dog-ear their favourite pages and fall a little in love with fictional people. Come on in. Your next story is here.</p><div className="hero-actions"><FinderButton>Find your next read <Heart/></FinderButton><Link href="/books/" className="text-link">Meet all six books</Link></div><p className="hero-handwriting script">a little romance looks good on you <span aria-hidden="true">♡</span></p></div><div className="hero-stage"><div className="stage-arch" aria-hidden="true"/><div className="stage-ring" aria-hidden="true"/><Flower className="stage-flower flower-one"/><Flower className="stage-flower flower-two"/><Link href="/books/love-by-the-book/" className="hero-back-book" aria-label="Discover Love, By the Book"><BookCover book={books[5]}/></Link><Link href="/books/where-we-begin/" className="hero-front-book" aria-label="Discover Where We Begin"><BookCover book={books[0]} hero/></Link><div className="hero-letter"><Envelope/><span className="script">meet me<br/>between the pages</span></div><div className="hero-book-caption"><span className="caption-line"/><span>YOUR SEASIDE ESCAPE STARTS HERE</span></div></div></div></section>
+
+    <div className="trope-ribbon" aria-label="Small-town sparks, second chances, slow burns and happy endings"><div className="ribbon-track">{[0,1].map(index => <div key={index} aria-hidden={index === 1}><span>small-town sparks</span><Flower/><span>second chances</span><Flower/><span>the loveliest slow burns</span><Flower/><span>always a happy ending</span><Flower/></div>)}</div></div>
+
+    <section className="books-section section-space container" id="books"><div className="section-heading reveal"><p className="eyebrow">YOUR NEXT ONE-MORE-CHAPTER MOMENT</p><h2>Six stories.<br/><em>So many ways to fall.</em></h2><p>Familiar places. Unexpected people. The kind of love that finds you when you least expect it.</p></div><BookCollection/><div className="books-bottom-link"><Link href="/reading-order/" className="text-link">Wondering where to begin? Find your reading order.</Link></div></section>
+
+    <section className="author-intro"><div className="container author-intro-grid"><div className="portrait-composition reveal"><div className="portrait-shape"><img src="/images/isabelle-portrait.webp" alt="Portrait of the fictional author Isabelle Hart, smiling in her writing room" width="500" height="625" loading="lazy"/></div><div className="portrait-note script">usually writing.<br/>always daydreaming.</div><Flower className="portrait-flower"/></div><div className="author-intro-copy reveal"><p className="script">oh, hello there.</p><h2>I’m Isabelle.<br/>I write the kind of<br/>love that <em>lingers.</em></h2><p>A coffee-shop observer, a collector of pretty notebooks, and a firm believer that the best love stories begin on the day the plan goes wrong.</p><p>I write about imperfect people finding something rather lovely. Usually somewhere with a good bakery. Occasionally with an inconveniently attractive neighbour.</p><Link href="/about/" className="button outline-button">A little more about me <Heart/></Link></div></div></section>
+
+    <section className="quote-section container reveal"><Flower/><blockquote>“Sometimes the life you meant to leave behind is the one that has been <em>waiting for you.</em>”</blockquote><p>FROM <cite>WHERE WE BEGIN</cite> · A HARBORLIGHT LOVE STORY</p></section>
+
+    <section className="container"><BookFinderCallout/></section>
+
+    <section className="love-letter-section"><div className="container love-letter-grid"><div className="letter-copy reveal"><Envelope className="letter-heading-icon"/><p className="script">from my little corner of the world</p><h2>A little love<br/><em>in your inbox.</em></h2><p>Bookish notes, behind-the-scenes moments and first peeks at what I’m writing. Plus the opening pages of <i>Where We Begin</i>, ready for your next quiet moment.</p><span className="letter-signature script">With love, Isabelle x</span></div><div className="newsletter-paper"><div className="letter-stamp" aria-hidden="true"><Heart/><span>WITH LOVE</span></div><h3>Pull up a chair.<br/>Stay for a story.</h3><NewsletterForm id="home-reader"/></div></div></section>
+  </>;
+}
